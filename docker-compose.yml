@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  atlas:
+    image: apache/atlas:latest
+    container_name: apache-atlas
+    ports:
+      - "21000:21000"
+    environment:
+      - JAVA_OPTS=-Xms2g -Xmx2g
+      - ATLAS_KAFKA_BOOTSTRAP_SERVERS=host.docker.internal:9092
+      - ATLAS_KAFKA_ZOOKEEPER_CONNECT=host.docker.internal:2181
+    volumes:
+      - atlas-data:/opt/apache-atlas/data
+      - atlas-logs:/opt/apache-atlas/logs
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:21000"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 300s
+
+volumes:
+  atlas-data:
+    driver: local
+  atlas-logs:
+    driver: local

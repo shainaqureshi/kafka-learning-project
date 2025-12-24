@@ -1,0 +1,41 @@
+# Kafka Data
+*.log
+logs/
+data/
+tmp/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Sensitive configs
+*-credentials.properties
+*-secrets.properties
+passwords.txt
+
+# Output files
+kafka-connect-tutorial/output/
+*.txt
